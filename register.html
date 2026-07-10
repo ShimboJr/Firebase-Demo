@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Nexus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-wrapper" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <div class="glass-card auth-card large">
+      <div class="auth-header">
+        <div class="logo" style="margin-bottom: 1rem; display: inline-block;">Nexus.</div>
+        <h2>Create an Account</h2>
+        <p>Join the future of digital experiences</p>
+      </div>
+
+      <div id="registerForm">
+        <div id="signUpMessage" class="messageDiv" style="display: none;"></div>
+
+        <div class="form-row">
+          <div class="form-group" id="firstNameGroup">
+            <label for="firstName">First Name</label>
+            <input type="text" id="fName" class="form-control" placeholder="John" required>
+            <span class="error-msg">Required field.</span>
+          </div>
+          <div class="form-group" id="lastNameGroup">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lName" class="form-control" placeholder="Doe" required>
+            <span class="error-msg">Required field.</span>
+          </div>
+        </div>
+
+        <div class="form-group" id="usernameGroup">
+          <label for="username">Username</label>
+          <input type="text" id="username" class="form-control" placeholder="johndoe123" required>
+          <span class="error-msg">Required field.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="dobGroup">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" class="form-control" required>
+            <span class="error-msg">Required field.</span>
+          </div>
+          <div class="form-group" id="genderGroup">
+            <label for="gender">Gender</label>
+            <select id="gender" class="form-control" required style="appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill=%22%2394a3b8%22 height=%2224%22 viewBox=%220 0 24 24%22 width=%2224%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M7 10l5 5 5-5z%22/><path d=%22M0 0h24v24H0z%22 fill=%22none%22/></svg>'); background-repeat: no-repeat; background-position-x: 95%; background-position-y: 50%;">
+              <option value="" disabled selected>Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="non-binary">Non-binary</option>
+              <option value="prefer-not-to-say">Prefer not to say</option>
+            </select>
+            <span class="error-msg">Required field.</span>
+          </div>
+        </div>
+
+        <div class="form-group" id="emailGroupReg">
+          <label for="emailReg">Email Address</label>
+          <input type="email" id="emailReg" class="form-control" placeholder="john@example.com" required>
+          <span class="error-msg">Please enter a valid email.</span>
+        </div>
+
+        <div class="form-group" id="passwordGroupReg">
+          <label for="passwordReg">Password</label>
+          <input type="password" id="passwordReg" class="form-control" placeholder="••••••••" required>
+          <span class="error-msg">Password must be at least 6 characters.</span>
+        </div>
+
+        <button onclick="btnSignUp()" class="btn btn-primary btn-block" style="margin-top: 1rem;">Create Account</button>
+      </div>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Log in here</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- <script src="script.js"></script> -->
+</body>
+
+<script type="module" src="firebaseauth.js"></script>
+</html>

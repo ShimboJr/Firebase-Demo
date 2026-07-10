@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | Nexus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="glass-card auth-card">
+      <div class="auth-header">
+        <div class="logo" style="margin-bottom: 1rem; display: inline-block;">Nexus.</div>
+        <h2>Welcome Back</h2>
+        <p>Log in to access your dashboard</p>
+      </div>
+
+      <div id="loginForm">
+        <div id="signInMessage" class="messageDiv" style="display: none;"></div>
+
+        <div class="form-group" id="emailGroup">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+          <span class="error-msg">Please enter a valid email.</span>
+        </div>
+
+        <div class="form-group" id="passwordGroup">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+          <span class="error-msg">Password must be at least 6 characters.</span>
+        </div>
+
+        <button onclick="btnSignIn()" class="btn btn-primary btn-block" style="margin-top: 1rem;">Sign In</button>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="register.html">Sign up here</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- <script src="script.js"></script> -->
+</body>
+
+<script type="module" src="firebaseauth.js"></script>
+
+</html>
