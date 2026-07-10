@@ -1,8 +1,8 @@
 // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
-  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
-  import { getFirestore, setDoc, getDoc, doc } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+  import { getFirestore, setDoc, getDoc, writeBatch, doc } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDihh_Wo-Cssqi5P8dj6Gm7hObk4fpK0vE",
@@ -20,6 +20,8 @@
   const analytics = getAnalytics(app);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
 
 function showMessage(message, divId, isError = false) {
   const messageDiv = document.getElementById(divId);
@@ -99,7 +101,7 @@ const btnSignUp = async () => {
     }, 1500); // Brief delay so the user can read the success message
 
   } catch (error) {
-    console.error("Signup error: ", error);
+    console.log("Signup error: ", error);
     
     // Handle specific Firebase Auth errors
     if (error.code === 'auth/email-already-in-use') {
@@ -134,9 +136,63 @@ if (!email || !password) {
       showMessage('An error occurred during login. Please try again.', 'signInMessage', true);
     }
   });
-}  
+}
+}
 
+const btnSignInGoogle = () => {
+  signInWithPopup(auth, provider)
+      .then(async (result) => {
+        const user = result.user;
+        console.log(user);
+        // const email = user.email.toLowerCase();
+        const userData = {
+          email: `${user.email}`,
+          firstName: '',
+          lastName: '',
+          username: ``,
+          dob: '',
+          gender: ''
+        };
+          const emailRef = doc(db, "emails", user.email);
+          const emailSnap = await getDoc(emailRef);
+
+          if (emailSnap.exists()) {
+              localStorage.setItem('nexusUserId', user.uid);
+              showMessage('Login successful! Redirecting to dashboard...', 'signInMessage', false);
+              setTimeout(() => {
+                window.location.href = 'dashboard.html';
+              }, 2000);
+          } else {
+            const parts = `${user.displayName}`.split(" ");
+
+            const fname = parts.shift();
+            const lname = parts.join(" ");
+            userData.email = user.email;
+            userData.firstName = fname;
+            userData.lastName = lname;
+
+            const batch = writeBatch(db);
+
+              const userRef = doc(db, "users", user.uid);
+              batch.set(userRef, userData);
+
+              batch.set(emailRef, {uid: user.uid, status: "verified", email: `${user.email}`});
+
+              await batch.commit();
+
+              localStorage.setItem('nexusUserId', user.uid);
+              showMessage('Login with Google successful! Redirecting to dashboard...', 'signInMessage', false);
+              setTimeout(() => {
+                window.location.href = 'dashboard.html';
+              }, 2000);
+          }
+
+      }).catch((error) => {
+    const errorCode = error.code;
+    console.log(errorCode)
+  });
 }
 
 window.btnSignUp = btnSignUp;
 window.btnSignIn = btnSignIn;
+window.btnSignInGoogle = btnSignInGoogle;
