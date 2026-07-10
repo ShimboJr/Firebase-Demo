@@ -182,7 +182,7 @@ const btnEditUserData = async () => {
     return;
   }
 
-  const rawUsername = username.value.trim();
+  const rawUsername = username.value.trim().toLowerCase();
   const firstName = fName.value.trim();
   const lastName = lName.value.trim();
   const dateOfBirth = dob.value;

@@ -79,7 +79,7 @@ const btnSignUp = async () => {
       email: email,
       firstName: firstName,
       lastName: lastName,
-      username: `@${username.toLowerCase()}`, // Keeps your preferred display formatting
+      username: `@${username.toLowerCase()}`,
       dob: dob,
       gender: gender
     };
