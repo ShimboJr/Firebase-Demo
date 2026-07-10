@@ -143,8 +143,6 @@ const btnSignInGoogle = () => {
   signInWithPopup(auth, provider)
       .then(async (result) => {
         const user = result.user;
-        console.log(user);
-        // const email = user.email.toLowerCase();
         const userData = {
           email: `${user.email}`,
           firstName: '',
